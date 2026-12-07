@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a0f2e">
+  <meta name="description" content="Bring a Friend, a party board game by Enrico and Maria. Play solo or with friends on your phones.">
+  <title>Bring a Friend</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪩</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app"><main class="home"><h1>Bring a Friend</h1><p>Loading the party…</p></main></div>
+  <noscript>Bring a Friend needs JavaScript to run.</noscript>
+  <script type="module">
+    import { App } from './src/ui/main.js';
+    let online = null;
+    try {
+      online = (await import('./src/net/online.js')).online;
+    } catch (e) {
+      console.warn('Online play is not available', e);
+    }
+    const app = new App(document.getElementById('app'), { online });
+    window.app = app;
+    app.start();
+  </script>
+</body>
+</html>
